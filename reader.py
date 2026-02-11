@@ -18,3 +18,7 @@ def extract_sensitive_ports(log_list):
 
 def extract_large_packet(log_list):
     return [log for log in log_list if int(log[5]) > 5000]
+
+
+def lable_large_packet(log_list):
+    return [log + ["LARRGE"] if int(log[5]) > 5000 else log + ["NORMAL"] for log in log_list]
