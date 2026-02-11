@@ -11,3 +11,7 @@ def extract_external_ips(log_list, *, only_ip=False):
     else:
         return [log for log in log_list \
                 if not (log[1].startswith('192.168.') or log[1].startswith('10.'))]
+
+
+def extract_sensitive_ports(log_list):
+    return [log for log in log_list if log[3] in ['22', '23', '3389']]
