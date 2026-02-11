@@ -15,3 +15,6 @@ def extract_external_ips(log_list, *, only_ip=False):
 
 def extract_sensitive_ports(log_list):
     return [log for log in log_list if log[3] in ['22', '23', '3389']]
+
+def extract_large_packet(log_list):
+    return [log for log in log_list if int(log[5]) > 5000]
